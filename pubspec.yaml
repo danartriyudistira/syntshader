@@ -1,0 +1,37 @@
+name: syntshader
+description: "SyntShader - Visual Synthesizer for Android TV & Box"
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.11.5
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_riverpod: ^2.6.1
+  dpad: ^3.0.0
+  flutter_midi_command: ^1.0.2
+  path_provider: ^2.1.4
+  archive: ^4.0.2
+  file_picker: ^8.1.6
+  audioplayers: ^6.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+  shaders:
+    - assets/shaders/default.frag
+    - assets/shaders/waves.frag
+    - assets/shaders/particles.frag
+    - assets/shaders/fractal.frag
+    - assets/shaders/tunnel.frag
+    - assets/shaders/template.frag
+
+  assets:
+    - assets/soundfonts/

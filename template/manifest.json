@@ -1,0 +1,20 @@
+{
+  "format_version": "1.0",
+  "name": "My Custom Visual",
+  "author": "Your Name",
+  "version": "1.0.0",
+  "description": "A custom SyntShader visual",
+  "visual_type": "universal",
+  "shader": "shader.frag",
+  "preview": "preview.png",
+  "parameters": [
+    { "uniform": "u_cc1", "name": "Hue Shift",      "default": 0.5, "min": 0.0, "max": 1.0 },
+    { "uniform": "u_cc2", "name": "Wave Count",     "default": 2.0, "min": 1.0, "max": 20.0 },
+    { "uniform": "u_cc3", "name": "Distortion",     "default": 0.0, "min": 0.0, "max": 1.0 },
+    { "uniform": "u_cc4", "name": "Zoom/Scale",     "default": 1.0, "min": 0.1, "max": 5.0 },
+    { "uniform": "u_cc5", "name": "Pulse Speed",    "default": 0.5, "min": 0.0, "max": 1.0 },
+    { "uniform": "u_cc6", "name": "Density",        "default": 0.5, "min": 0.0, "max": 1.0 },
+    { "uniform": "u_cc7", "name": "Warp Intensity", "default": 0.5, "min": 0.0, "max": 1.0 },
+    { "uniform": "u_cc8", "name": "Background",     "default": 0.5, "min": 0.0, "max": 1.0 }
+  ]
+}

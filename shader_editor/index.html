@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SyntShader Shader Editor</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #1a1a2e; color: #e0e0e0; font-family: 'Courier New', monospace; display: flex; height: 100vh; overflow: hidden; }
+.panel { display: flex; flex-direction: column; }
+.left { width: 50%; border-right: 1px solid #333; }
+.right { width: 50%; position: relative; }
+.toolbar { display: flex; gap: 8px; padding: 12px; background: #111; border-bottom: 1px solid #333; align-items: center; }
+.toolbar h1 { font-size: 16px; color: #00ff88; margin-right: auto; }
+.btn { padding: 6px 14px; border: 1px solid #444; background: #222; color: #ccc; cursor: pointer; font-family: inherit; font-size: 12px; border-radius: 4px; }
+.btn:hover { background: #333; border-color: #00ff88; color: #fff; }
+.btn.active { background: #00ff8822; border-color: #00ff88; color: #00ff88; }
+#editor { flex: 1; background: #0d0d1a; color: #e0e0e0; border: none; padding: 16px; font-family: 'Courier New', monospace; font-size: 13px; resize: none; outline: none; tab-size: 4; }
+#canvas { width: 100%; height: 100%; }
+.controls { padding: 12px; background: #111; border-top: 1px solid #333; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.control { display: flex; flex-direction: column; gap: 2px; }
+.control label { font-size: 10px; color: #888; text-transform: uppercase; }
+.control input[type=range] { width: 100%; accent-color: #00ff88; }
+.control .value { font-size: 10px; color: #666; text-align: right; }
+.status { padding: 6px 12px; font-size: 11px; color: #666; border-top: 1px solid #333; display: flex; justify-content: space-between; }
+.status .error { color: #ff4444; }
+.status .ok { color: #00ff88; }
+</style>
+</head>
+<body>
+<div class="panel left">
+  <div class="toolbar">
+    <h1>SyntShader Shader Editor</h1>
+    <button class="btn" onclick="loadTemplate()">Template</button>
+    <button class="btn" onclick="compileShader()">Compile</button>
+    <button class="btn" onclick="exportShader()">Export .frag</button>
+    <span id="fps" style="font-size:11px;color:#666;">60 fps</span>
+  </div>
+  <textarea id="editor" spellcheck="false"></textarea>
+  <div class="status">
+    <span id="status">Ready</span>
+    <span id="timer">0:00</span>
+  </div>
+</div>
+<div class="panel right">
+  <canvas id="canvas"></canvas>
+  <div class="controls">
+    <div class="control"><label>CC1 Hue</label><input type="range" id="cc1" min="0" max="1" step="0.01" value="0.5" oninput="updateCC()"><span class="value" id="vcc1">0.50</span></div>
+    <div class="control"><label>CC2 Wave</label><input type="range" id="cc2" min="0" max="1" step="0.01" value="0.5" oninput="updateCC()"><span class="value" id="vcc2">0.50</span></div>
+    <div class="control"><label>CC3 Distort</label><input type="range" id="cc3" min="0" max="1" step="0.01" value="0.5" oninput="updateCC()"><span class="value" id="vcc3">0.50</span></div>
+    <div class="control"><label>CC4 Zoom</label><input type="range" id="cc4" min="0" max="1" step="0.01" value="0.5" oninput="updateCC()"><span class="value" id="vcc4">0.50</span></div>
+    <div class="control"><label>CC5 Speed</label><input type="range" id="cc5" min="0" max="1" step="0.01" value="0.3" oninput="updateCC()"><span class="value" id="vcc5">0.30</span></div>
+    <div class="control"><label>CC6 Density</label><input type="range" id="cc6" min="0" max="1" step="0.01" value="0.7" oninput="updateCC()"><span class="value" id="vcc6">0.70</span></div>
+    <div class="control"><label>CC7 Warp</label><input type="range" id="cc7" min="0" max="1" step="0.01" value="0.5" oninput="updateCC()"><span class="value" id="vcc7">0.50</span></div>
+    <div class="control"><label>CC8 BG</label><input type="range" id="cc8" min="0" max="1" step="0.01" value="0.3" oninput="updateCC()"><span class="value" id="vcc8">0.30</span></div>
+  </div>
+</div>
+<script src="editor.js"></script>
+</body>
+</html>
