@@ -1,0 +1,11 @@
+build/
+Release/
+__pycache__/
+*.pyc
+*.obj
+*.pdb
+*.exe
+*.dll
+*.ilk
+*.exp
+*.lib
